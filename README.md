@@ -2,6 +2,8 @@
 
 # Last Signal · Git Casecheck
 
+[![Tests on Linux, macOS and Windows](https://github.com/yourhouse693-bit/last-signal/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/yourhouse693-bit/last-signal/actions/workflows/test.yml)
+
 A pull request adds `Art/hero.png`. The project already tracks `Art/Hero.png`.
 Git can store both files, but a case-insensitive checkout can put them in
 the same location. **Git Casecheck flags the pair before you merge.**

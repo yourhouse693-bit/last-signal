@@ -86,9 +86,12 @@ class GitIndex(unittest.TestCase):
         self.assertEqual(json.loads(result.stdout), {'paths': 0, 'conflicts': []})
 
     def test_newlines_in_paths(self):
-        self.add('a\nb.txt')
-        self.add('a\nB.txt')
-        result = self.check('--json')
+        # Git for Windows rejects line feeds in index entries. A repository
+        # can still contain these names in a tree created on another OS.
+        blob = self.git('hash-object', '-w', '--stdin')
+        entries = ''.join(f'100644 blob {blob}\t{name}\0' for name in ['a\nb.txt', 'a\nB.txt'])
+        tree = self.git('mktree', '-z', data=entries.encode())
+        result = self.check('--json', '--tree', tree)
         self.assertEqual(result.returncode, 1)
         self.assertEqual(json.loads(result.stdout)['conflicts'], [['a\nB.txt', 'a\nb.txt']])
 
