@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="364" viewBox="0 0 1200 364" role="img" aria-labelledby="title description">
+  <title id="title">Git Casecheck</title>
+  <desc id="description">Two Git paths, Art/Hero.png and Art/hero.png, resolve to the same name on a case-insensitive filesystem.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".2">
+      <stop stop-color="#0d252c"/><stop offset="1" stop-color="#133d3e"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.25" fill="#afebdc" opacity=".19"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".34" stop-color="white"/>
+    </linearGradient>
+    <g id="file">
+      <rect x="0" y="6" width="300" height="76" rx="14" fill="#071d21" opacity=".4"/>
+      <rect width="300" height="76" rx="14" fill="#1b4446" stroke="#52837d" stroke-width="1.5"/>
+      <path d="M37 24H24v28h22V33zM37 24v9h9M29 40h12m-12 6h9" fill="none" stroke="#a9f5d0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="132" y="17" width="21" height="42" rx="5" fill="#ffc59f"/>
+    </g>
+  </defs>
+  <rect width="1200" height="364" rx="24" fill="url(#bg)"/>
+  <mask id="dots"><rect x="420" width="780" height="364" fill="url(#fade)"/></mask>
+  <rect x="420" width="780" height="364" rx="24" fill="url(#grid)" mask="url(#dots)"/>
+  <g transform="translate(60 58)">
+    <rect width="48" height="48" fill="#aff7cd" rx="13"/>
+    <path d="M13 13v22m0-11h10q12 0 12-11m-12 11q12 0 12 11" fill="none" stroke="#113337" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g font-family="DejaVu Sans Mono,monospace">
+    <text x="128" y="89" font-size="18" letter-spacing="3" fill="#aef3d0">LAST SIGNAL</text>
+    <text x="58" y="195" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="66" letter-spacing="-3.6" fill="#f3fff9">Git Casecheck</text>
+    <g font-family="DejaVu Sans, sans-serif" font-size="28" fill="#d0e7e3">
+      <text x="61" y="254">Catch filename collisions</text>
+      <text x="61" y="292">before checkout.</text>
+    </g>
+    <path d="M597 182H1143" stroke="#578e84" stroke-width="2" stroke-dasharray="4 9"/>
+    <g stroke="#86d8bc" stroke-width="3" fill="none">
+      <path d="M593 182c62 0 31-73 91-73h310c60 0 26 73 96 73"/>
+      <path d="M593 182c62 0 31 73 91 73h310c60 0 26-73 96-73"/>
+    </g>
+    <circle cx="593" cy="182" r="10" stroke="#aff7cd" stroke-width="4" fill="#143a3c"/>
+    <g font-size="27" fill="#f6fffb">
+      <use href="#file" x="689" y="71"/>
+      <use href="#file" x="689" y="217"/>
+      <text x="758" y="118">Art/<tspan fill="#612c15" font-weight="bold">H</tspan>ero.png</text>
+      <text x="758" y="264">Art/<tspan fill="#612c15" font-weight="bold">h</tspan>ero.png</text>
+    </g>
+    <g transform="translate(1095 182)">
+      <rect x="-33" y="-33" width="66" height="66" rx="13" transform="rotate(45)" fill="#ffc59f"/>
+      <path d="M0-15v18" stroke="#623019" stroke-width="6" stroke-linecap="round"/>
+      <circle cy="14" r="3.7" fill="#623019"/>
+    </g>
+  </g>
+</svg>
