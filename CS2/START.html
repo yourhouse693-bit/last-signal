@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novae • CS2 — English</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#f5eee4;display:grid;place-items:center;min-height:100svh;background:#171813;margin:0;padding:24px}main{max-width:660px;width:100%;margin:auto}header{color:#ffae33;text-transform:uppercase;letter-spacing:3px;font-weight:800;border-bottom:1px solid #62533d;padding-bottom:21px}h1{font-size:clamp(35px,8.5vw,71px);letter-spacing:-.05em;line-height:1.04;margin:36px 0 16px}strong{color:#ffae33}p{color:#d8cbb1;max-width:40em}audio{display:block;width:100%;margin:36px 0 24px}a{display:block;background:#ffb13c;color:#101111;font:bold 20px system-ui;padding:20px;text-align:center;text-decoration:none;border-radius:4px}small{display:block;margin:20px 0;color:#d8cbb1;font-size:14px}a:not([href]){opacity:.55}
+</style>
+<main><header>NOVAE &nbsp; / &nbsp; ENGLISH DUB</header>
+<h1>CS<strong>2</strong> · English</h1>
+<p>07:31,8 &nbsp; / &nbsp; Стерео &nbsp; / &nbsp; 48 кГц &nbsp; / &nbsp; 17,13 МБ</p>
+<audio id="sound" controls></audio><a id="download" download="Novae-CS2-English.m4a">Скачать M4A</a>
+<small id="status">Полностью распакуй ZIP и открой START.html в браузере. Оставь файлы track-1.js, track-2.js и track-3.js рядом с ним.</small>
+</main>
+<script src="track-1.js"></script><script src="track-2.js"></script><script src="track-3.js"></script>
+<script>
+(async()=>{
+ const parts=[audioPart1,audioPart2,audioPart3].map(p=>{const str=atob(p),a=new Uint8Array(str.length);for(let i=0;i<str.length;i++)a[i]=str.charCodeAt(i);return a});
+ const audio=new Blob(parts,{type:"audio/mp4"});
+ if(audio.size!==17131694)throw Error('Size');
+ let message="Файл собран на этом устройстве. Подключение к сети не требуется.";
+ if(window.crypto&&window.crypto.subtle){
+ const sum=await crypto.subtle.digest('SHA-256',await audio.arrayBuffer());
+ if(Array.from(new Uint8Array(sum),v=>v.toString(16).padStart(2,'0')).join('')!=='3aed080ac9f2ff719147132bd445959c643e7e1c1c992ef6a743ce0c25915b46')throw Error('Checksum');
+ message='Контрольная сумма совпала. Дорожка готова к скачиванию без перекодирования.';
+ }
+ const url=URL.createObjectURL(audio);
+ document.getElementById('download').href=url;
+ document.getElementById('sound').src=url;
+ document.getElementById('status').textContent=message;
+})().catch(()=>{document.getElementById('status').textContent='Не хватает данных. Распакуй весь архив и запусти START.html заново. Все три части должны быть рядом с ним.'});
+</script></html>
