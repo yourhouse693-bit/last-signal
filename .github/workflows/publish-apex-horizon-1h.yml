@@ -1,0 +1,29 @@
+name: Publish Apex Horizon 1h for Windows
+on:
+  push:
+    branches: [apex-horizon-1h-windows]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'yourhouse693-bit/last-signal' && github.event.created && github.ref == 'refs/heads/apex-horizon-1h-windows'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the four parts from this commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the original Windows ZIP
+        run: |
+          cat parts/game.001 parts/game.002 parts/game.003 parts/game.004 > ApexHorizon_1h_Windows.zip
+          echo '00d92b317c10ef7bda68040108701aa0df1c69c1b97fd1a190d7b3227e953e7a  ApexHorizon_1h_Windows.zip' | sha256sum --check
+          unzip -tq ApexHorizon_1h_Windows.zip
+      - name: Publish the verified archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create apex-horizon-1h-v1.0 ApexHorizon_1h_Windows.zip \
+            --target "$GITHUB_SHA" --latest=false \
+            --title "Apex Horizon (1 Hour Edition) — Windows x64" \
+            --notes-file README.md
