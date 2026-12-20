@@ -1,0 +1,56 @@
+name: Publish Apex Horizon 24h v1.1 for Windows
+on:
+  push:
+    branches: [apex-horizon-24h-v1.1-windows]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'yourhouse693-bit/last-signal' && github.event.created && github.ref == 'refs/heads/apex-horizon-24h-v1.1-windows'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Read the release notes and part manifest from this commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Assemble the uploaded GitHub blobs without storing the game in Git history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, re, subprocess, time
+          archive = pathlib.Path('ApexHorizon_1.1_Windows.zip')
+          lines = pathlib.Path('parts.txt').read_text().splitlines()
+          if len(lines) != 70:
+              raise ValueError('Incomplete manifest')
+          with archive.open('xb') as out:
+              for index, line in enumerate(lines, start=1):
+                  offset, size, oid = line.split()
+                  if out.tell() != int(offset) or not re.fullmatch('[a-f0-9]{40}', oid):
+                      raise ValueError('Bad offset or blob ID')
+                  url = f'repos/yourhouse693-bit/last-signal/git/blobs/{oid}'
+                  for attempt in range(4):
+                      response = subprocess.run(['gh', 'api', '-H', 'Accept: application/vnd.github.raw+json', url], stdout=subprocess.PIPE)
+                      data = response.stdout
+                      if response.returncode == 0 and len(data) == int(size) and hashlib.sha1(f'blob {size}\0'.encode() + data).hexdigest() == oid:
+                          break
+                      time.sleep(2**attempt)
+                  else:
+                      raise ValueError(f'Part {index} did not verify')
+                  out.write(data)
+                  print(f'Verified {index}/{len(lines)}', flush=True)
+          PY
+      - name: Check the entire ZIP and the three files
+        run: |
+          echo '8680f001cba8240a298575020673fe7f2d442f2251f6c74e8ba9b128a80689b5  ApexHorizon_1.1_Windows.zip' | sha256sum --check
+          unzip -tq ApexHorizon_1.1_Windows.zip
+          diff <(printf '%s\n' ApexHorizon.exe ApexHorizon.pck CONTROLS.txt) <(unzip -Z1 ApexHorizon_1.1_Windows.zip)
+      - name: Publish the verified Windows download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create apex-horizon-24h-v1.1 ApexHorizon_1.1_Windows.zip \
+            --target "$GITHUB_SHA" --latest=false \
+            --title "Apex Horizon (24h) v1.1 — Windows x64" \
+            --notes-file README.md
