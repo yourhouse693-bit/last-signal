@@ -1,0 +1,34 @@
+name: Publish Steel Bastion 1h for Windows
+on:
+  push:
+    branches: [steel-bastion-1h-windows]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.event.created && github.repository == 'yourhouse693-bit/last-signal' && github.ref == 'refs/heads/steel-bastion-1h-windows'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch the six parts at the triggering commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reassemble and verify the Windows archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat parts/SteelBastion.zip.001 parts/SteelBastion.zip.002 parts/SteelBastion.zip.003 parts/SteelBastion.zip.004 parts/SteelBastion.zip.005 parts/SteelBastion.zip.006 > SteelBastion_1h_Windows.zip
+          test "$(stat -c %s SteelBastion_1h_Windows.zip)" = 64392256
+          echo '740c212c75f932d4d063034068442a2c31054f595db2d7256de9e14815597445  SteelBastion_1h_Windows.zip' | sha256sum --check
+          unzip -tq SteelBastion_1h_Windows.zip
+      - name: Publish the verified ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create steel-bastion-1h-v1.0 SteelBastion_1h_Windows.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title "Steel Bastion: Armor Clash (1 Hour Edition) — Windows x64" \
+            --notes-file README.md
